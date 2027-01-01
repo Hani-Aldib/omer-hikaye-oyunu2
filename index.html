@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ömer'in Büyük Kitap Bilgi Yarışması (25 Soru) 🌟</title>
+    <title>Omar'in Büyük Kitap Bilgi Yarışması (25 Soru) 🌟</title>
     <style>
         :root {
             --primary: #4A90E2;
@@ -413,7 +413,7 @@
     <!-- Giriş Ekranı -->
     <div id="start-screen">
         <div class="badge">4. Sınıf (4-B) • Kapsamlı Türkçe Hikâye Oyunu</div>
-        <h1>🌟 Ömer'in Büyük Bilgi Yarışması 🌟</h1>
+        <h1>🌟 Omar'in Büyük Bilgi Yarışması 🌟</h1>
         <p class="subtitle">
             Hikâyenin tüm ayrıntılarını kapsayan <strong>25 soru</strong> seni bekliyor!<br>
             Her oyunda hem sorular hem de <strong>A-B-C-D şıkları</strong> otomatik karışır.
@@ -459,7 +459,7 @@
     <!-- Sonuç Ekranı -->
     <div id="result-screen" class="hidden">
         <div class="badge no-print">Oyun Bitti! 🎉</div>
-        <h1 id="result-title" class="no-print">Harikasın Ömer!</h1>
+        <h1 id="result-title" class="no-print">Harikasın Omar!</h1>
 
         <div class="award-card" id="award-card">
             <div class="award-medal" id="award-medal">🥇</div>
@@ -909,7 +909,7 @@
             document.getElementById("score").textContent = score;
             selectedBtn.classList.add("correct");
             feedback.className = "feedback show-correct";
-            feedback.innerHTML = `✅ Harikasın Ömer! Doğru cevap. ${q.note}`;
+            feedback.innerHTML = `✅ Harikasın Omar! Doğru cevap. ${q.note}`;
             playSound('correct');
         } else {
             selectedBtn.classList.add("wrong");
@@ -956,19 +956,19 @@
         if (score >= 210) {
             medal.textContent = "🥇";
             awardTitle.textContent = "Altın Kitap Kurdu Rozeti";
-            title.textContent = "🏆 Süpersin Ömer!";
+            title.textContent = "🏆 Süpersin Omar!";
             msg.textContent = "Hikâyenin bütün ayrıntılarını harika hatırlamışsın, altın rozeti sonuna kadar hak ettin!";
         } else if (score >= 150) {
             awardCard.classList.add("silver");
             medal.textContent = "🥈";
             awardTitle.textContent = "Gümüş Okur Rozeti";
-            title.textContent = "👏 Çok Güzel Ömer!";
+            title.textContent = "👏 Çok Güzel Omar!";
             msg.textContent = "Harika bir sonuç! Bir kez daha oynayarak altın rozeti kazanabilirsin.";
         } else {
             awardCard.classList.add("bronze");
             medal.textContent = "🥉";
             awardTitle.textContent = "Bronz Gayret Rozeti";
-            title.textContent = "🌟 İyi Çaba Ömer!";
+            title.textContent = "🌟 İyi Çaba Omar!";
             msg.textContent = "Hikâyeyi biraz daha gözden geçirip tekrar deneyerek puanını yükseltebilirsin.";
         }
     }
