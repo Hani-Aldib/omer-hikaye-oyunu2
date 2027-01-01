@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ömer'in Büyük Kitap Bilgi Yarışması (25 Soru) 🌟</title>
+    <style>
+        :root {
+            --primary: #4A90E2;
+            --primary-dark: #357ABD;
+            --success: #2ECC71;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+            --card-bg: #ffffff;
+            --text: #2C3E50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--bg-grad);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 720px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sound-toggle {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #f1f5f9;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .sound-toggle:hover {
+            background: #e2e8f0;
+            transform: scale(1.06);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .timer-selector {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+        }
+
+        .timer-selector p {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #334155;
+        }
+
+        .timer-options {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .timer-chip {
+            background: white;
+            border: 2px solid #cbd5e1;
+            color: #334155;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .timer-chip.active {
+            background: #e0f2fe;
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.15s, background 0.2s;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            box-shadow: none;
+            border: 1.5px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding-right: 44px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 6px 12px;
+            border-radius: 50px;
+        }
+
+        .timer-box {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-box.urgent {
+            background: #fee2e2;
+            color: #b91c1c;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #edf2f7;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--success);
+            transition: width 0.3s ease;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #f3e8ff;
+            color: #7e22ce;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            line-height: 1.45;
+            color: #1e293b;
+        }
+
+        .hint-area {
+            margin-bottom: 18px;
+        }
+
+        .hint-btn {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1.5px solid #fdba74;
+            padding: 7px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 10px;
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            color: #92400e;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .option-btn .letter {
+            background: #e2e8f0;
+            color: #334155;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #dcfce7;
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .option-btn.correct .letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .letter {
+            background: var(--danger);
+            color: white;
+        }
+
+        .option-btn:disabled { cursor: default; }
+
+        .feedback {
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            font-size: 0.96rem;
+            display: none;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .feedback.show-correct {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+            border-left: 5px solid var(--success);
+        }
+
+        .feedback.show-wrong {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid var(--danger);
+        }
+
+        .next-btn { display: none; width: 100%; }
+        .hidden { display: none; }
+
+        .award-card {
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin: 18px 0;
+            border: 3px solid #f59e0b;
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.18);
+        }
+
+        .award-card.silver {
+            border-color: #94a3b8;
+            background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .award-card.bronze {
+            border-color: #d97706;
+            background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
+        }
+
+        .award-medal { font-size: 3.4rem; margin-bottom: 8px; }
+        .award-title { font-size: 1.35rem; font-weight: 800; color: #92400e; margin-bottom: 4px; }
+        .award-card.silver .award-title { color: #334155; }
+        .award-card.bronze .award-title { color: #9a3412; }
+        .award-name { font-size: 1.5rem; font-weight: 900; color: #1e293b; margin: 6px 0; }
+        .award-meta { font-size: 0.92rem; color: #475569; font-weight: 600; }
+        .final-score { font-size: 2.2rem; font-weight: 800; color: var(--primary-dark); margin: 10px 0 4px; }
+
+        .summary-card {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 18px 0;
+            text-align: left;
+            font-size: 0.93rem;
+            line-height: 1.55;
+        }
+
+        .summary-card p { margin-bottom: 5px; }
+        .action-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 10px; }
+            .sound-toggle, .summary-card, .action-row, .no-print { display: none !important; }
+            .award-card { box-shadow: none; border-width: 4px; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="sound-toggle" id="sound-toggle" onclick="toggleSound()" title="Sesi Aç / Kapat">🔊</button>
+
+    <!-- Giriş Ekranı -->
+    <div id="start-screen">
+        <div class="badge">4. Sınıf (4-B) • Kapsamlı Türkçe Hikâye Oyunu</div>
+        <h1>🌟 Ömer'in Büyük Bilgi Yarışması 🌟</h1>
+        <p class="subtitle">
+            Hikâyenin tüm ayrıntılarını kapsayan <strong>25 soru</strong> seni bekliyor!<br>
+            Her oyunda hem sorular hem de <strong>A-B-C-D şıkları</strong> otomatik karışır.
+        </p>
+
+        <div class="timer-selector">
+            <p>⏱️ Soru Başına Süre (İsteğe Bağlı):</p>
+            <div class="timer-options">
+                <button class="timer-chip active" data-time="0" onclick="selectTimer(0, this)">Süresiz</button>
+                <button class="timer-chip" data-time="30" onclick="selectTimer(30, this)">30 Saniye</button>
+                <button class="timer-chip" data-time="15" onclick="selectTimer(15, this)">15 Saniye</button>
+            </div>
+        </div>
+
+        <button class="btn" onclick="startQuiz()">Oyuna Başla 🚀</button>
+    </div>
+
+    <!-- Oyun Ekranı -->
+    <div id="quiz-screen" class="hidden">
+        <div class="header-bar">
+            <span id="question-counter">Soru 1 / 25</span>
+            <span class="timer-box hidden" id="timer-box">⏱️ <span id="time-left">30</span> sn</span>
+            <span class="score-box">⭐ Puan: <span id="score">0</span></span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="category-tag" id="category-tag">Kategori</div>
+        <div class="question-text" id="question-text">Soru buraya gelecek...</div>
+
+        <div class="hint-area">
+            <button class="hint-btn" id="hint-btn" onclick="showHint()">💡 İpucu Göster</button>
+            <div class="hint-box" id="hint-box"></div>
+        </div>
+
+        <div class="options" id="options-container"></div>
+
+        <div class="feedback" id="feedback"></div>
+        <button class="btn next-btn" id="next-btn" onclick="nextQuestion()">Sonraki Soru ➡️</button>
+    </div>
+
+    <!-- Sonuç Ekranı -->
+    <div id="result-screen" class="hidden">
+        <div class="badge no-print">Oyun Bitti! 🎉</div>
+        <h1 id="result-title" class="no-print">Harikasın Ömer!</h1>
+
+        <div class="award-card" id="award-card">
+            <div class="award-medal" id="award-medal">🥇</div>
+            <div class="award-title" id="award-title">Altın Kitap Kurdu Rozeti</div>
+            <div class="award-name">Omar Aldib</div>
+            <div class="award-meta">4/B Sınıfı • Ali Cevat Özyurt İlkokulu</div>
+            <div class="final-score"><span id="final-score">0</span> / 250</div>
+            <div class="award-meta" id="award-date"></div>
+        </div>
+
+        <p class="subtitle no-print" id="result-message"></p>
+
+        <div class="summary-card">
+            <p><strong>✍️ Yazar:</strong> Aysun Kırca</p>
+            <p><strong>🎨 Çizer:</strong> Ece Irci Tenak</p>
+            <p><strong>📘 Konu:</strong> Bir çocuğun dedesinin bahçesindeki yaşlı ağacın kovuğunda gizli bir dilek kutusu bulması; emek, sabır ve sevgiyi öğrenip bunları okuluna taşıması.</p>
+            <p><strong>💡 Ana Fikir:</strong> <em>"Sevgiyle bakılan her şey büyür."</em> Sevgiyle, emekle ve sabırla yapılan hiçbir şey kaybolmaz.</p>
+        </div>
+
+        <div class="action-row">
+            <button class="btn" onclick="restartQuiz()">Soruları ve Şıkları Karıştır & Tekrar Oyna 🔄</button>
+            <button class="btn btn-secondary" onclick="backToMenu()">⚙️ Ayarlara Dön</button>
+            <button class="btn btn-secondary" onclick="window.print()">🖨️ Rozeti Yazdır</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const baseQuestions = [
+        {
+            category: "Yazar Bilgisi",
+            question: "Bu güzel kitabın yazarı kimdir?",
+            hint: "Kitabın arkasındaki 'Yazar Hakkında' bölümünde 5 Mayıs 1990'da Bolu'da doğduğu yazıyordu.",
+            options: ["Ece Irci Tenak", "Aysun Kırca", "Elif Şafak", "Mustafa Kemal"],
+            answer: 1,
+            note: "Kitabın yazarı Aysun Kırca'dır."
+        },
+        {
+            category: "Çizer Bilgisi",
+            question: "Kitaptaki resimleri çizen illüstratör (çizer) kimdir?",
+            hint: "İstanbul'da kedileriyle birlikte yaşıyor ve 12 yıl sınıf öğretmenliği yapmış.",
+            options: ["Ece Irci Tenak", "Aysun Kırca", "Fatma Yılmaz", "Zeynep Kaya"],
+            answer: 0,
+            note: "Kitabın çizeri Ece Irci Tenak'tır."
+        },
+        {
+            category: "Olaylar - Bahçe",
+            question: "Bahçede oyun oynarken top çimenlerin arasına kaçtığında çocuk neyle karşılaştı?",
+            hint: "Dikenleri hafifçe kıpırdadı; önce kuru yaprak sandı.",
+            options: ["Küçük bir kedi", "Minik bir kirpi", "Kırmızı bir kuş", "Yavru bir kaplumbağa"],
+            answer: 1,
+            note: "Çimenlerin arasında minik bir kirpi gördü."
+        },
+        {
+            category: "Değerler",
+            question: "Çocuk kirpiye dokunmak istediğinde dedesi ona ne söyledi?",
+            hint: "Doğadaki canlıları rahatsız etmeden izlemekle ilgili güzel bir söz.",
+            options: ["Hemen eline al", "Bazı güzelliklere dokunmadan bakılır", "Onu eve götürelim", "Topu üstüne at"],
+            answer: 1,
+            note: "Dedesi 'Bazı güzelliklere dokunmadan bakılır.' dedi."
+        },
+        {
+            category: "Olaylar - Ağaçlar",
+            question: "Bahçede birbirinden farklı özelliklere sahip hangi iki meyve ağacı vardı?",
+            hint: "Birinin gövdesi kalın ve pürüzlüydü, diğerinin dalları daha narindi.",
+            options: ["Elma ve kiraz ağaçları", "Armut ve erik ağaçları", "Portakal ve limon ağaçları", "Ceviz ve fındık ağaçları"],
+            answer: 0,
+            note: "Dedesi elma ağacını okşar, kiraz ağacının ince dallarını seyrederdi."
+        },
+        {
+            category: "Yer / Mekân",
+            question: "Gizli kutu ve renkli taşlar nerede saklanıyordu?",
+            hint: "Bahçenin arka tarafındaki yaşlı ağacın gövdesinde, kuru yaprakların arkasındaydı.",
+            options: ["Bahçedeki yaşlı ağacın kovuğunda", "Okulun kütüphanesinde", "Evin bodrumunda", "Çiçek saksısının altında"],
+            answer: 0,
+            note: "Eski ağacın gövdesindeki büyük kovukta gizli bir kutu vardı."
+        },
+        {
+            category: "Olaylar - Kutu",
+            question: "Çocuk kovuktaki küçük kutunun kapağını açınca içinden neler çıktı?",
+            hint: "Bazıları düz bazıları pürüzlüydü, ayrıca üzerinde dilekler olan kâğıtlar vardı.",
+            options: ["Eski bozuk paralar ve fotoğraflar", "Rengarenk taşlar ve katlanmış küçük kâğıtlar", "Kuru elma çekirdekleri", "Anahtarlar ve düğmeler"],
+            answer: 1,
+            note: "Kutudan rengarenk taşlar ve katlanmış küçük kâğıtlar çıktı."
+        },
+        {
+            category: "Olaylar - Kutu",
+            question: "Dedesi, kutudaki renkli taşların ve kâğıtların kime ait olduğunu söyledi?",
+            hint: "Her biri oraya bir taş ya da dilek bırakmıştı.",
+            options: ["Kendi babasına", "Yıllar önce bu mahallede oynayan çocuklara", "Okuldaki öğretmenlere", "Bahçıvana"],
+            answer: 1,
+            note: "Yıllar önce bu mahallede oynayan çocukların gizli hazinesiydi."
+        },
+        {
+            category: "Kahramanlar",
+            question: "Dedenin kutuya taş bırakırken tuttuğu dilek neydi?",
+            hint: "Çocukların yüzündeki neşeyle ilgiliydi.",
+            options: ["Bahçenin hep çiçekli olması", "Çocukların gülmeyi hiç unutmaması", "Yeni bir ev alması", "Çok seyahat etmesi"],
+            answer: 1,
+            note: "Dedesi 'Çocukların gülmeyi hiç unutmaması.' dileğini tuttu."
+        },
+        {
+            category: "Değerler - Okul",
+            question: "Öğretmen tahtaya hangi iki önemli kelimeyi yazınca çocuğun aklına dedesi geldi?",
+            hint: "Biri çok çalışmayı, diğeri ise acele etmeden beklemeyi anlatır.",
+            options: ["Hız ve Şans", "Emek ve Sabır", "Oyun ve Uyku", "Kış ve Yaz"],
+            answer: 1,
+            note: "Öğretmen tahtaya 'Emek' ve 'Sabır' yazdı."
+        },
+        {
+            category: "Kahramanlar",
+            question: "Annesi çalıştığı için çocukla evde en çok kim ilgilenirdi?",
+            hint: "Okuldan dönünce çocuğu bahçe kapısında karşılar, saçını düzeltirdi.",
+            options: ["Teyzesi", "Babaannesi", "Ablası", "Komşusu"],
+            answer: 1,
+            note: "Annesi çalıştığı için çocukla çoğu zaman babaannesi ilgilenirdi."
+        },
+        {
+            category: "Kahramanlar",
+            question: "Dedenin mesleği nedir?",
+            hint: "Çalışırken türkü söyler, elinde fırça ve kutularla duvarları güzelleştirirdi.",
+            options: ["Marangoz", "Öğretmen", "Boyacı", "Çiftçi"],
+            answer: 2,
+            note: "Dede şehrin en sevilen boyacılarındandı."
+        },
+        {
+            category: "Kahramanlar",
+            question: "Dedenin yanında çalışan diğer aile üyeleri kimlerdi?",
+            hint: "Biri çocuğun babası, diğeri ise babasının kardeşi.",
+            options: ["Kardeşi ve kuzeni", "Babası ve amcası", "Dayısı ve teyzesi", "Arkadaşı ve komşusu"],
+            answer: 1,
+            note: "Babası ve amcası da dedesiyle birlikte çalışırdı."
+        },
+        {
+            category: "Yer / Mekân",
+            question: "Evde ön ve arka bahçeye açılan iki kapısı olan, saklambaç oynarken kullandıkları bölüm neresidir?",
+            hint: "Biz oraya 'kocaman salon' derdik.",
+            options: ["Mutfak", "Çatı katı", "Sofa (Kocaman salon)", "Balkon"],
+            answer: 2,
+            note: "Oyunlar evin iki kapılı kocaman sofasından bahçeye taşardı."
+        },
+        {
+            category: "Zaman",
+            question: "Dede ve torunu hangi ayda, gece yemekten sonra bahçeye çıkıp yıldızları izlerlerdi?",
+            hint: "Gece uyanıp sıcak çorba ve taze ekmek yedikleri özel bir vakitten sonraydı.",
+            options: ["Yaz tatilinde", "Ramazan ayında (Sahurdan sonra)", "Kış başında", "Cumhuriyet Bayramı'nda"],
+            answer: 1,
+            note: "Bazı sahurlardan sonra bahçeye çıkıp yıldızları seyrederlerdi."
+        },
+        {
+            category: "Olaylar - Yıldızlar",
+            question: "Çocuk 'Yıldızlar neden bu kadar çok?' diye sorduğunda dedesi ne cevap verdi?",
+            hint: "Herkesin kalbinden geçen küçük veya büyük bir şeyle ilgiliydi.",
+            options: ["Gökyüzü çok büyük olduğu için", "Belki de herkesin kalbinden geçen bir dilek vardır", "Ay'ı aydınlatmak için", "Geceler karanlık olmasın diye"],
+            answer: 1,
+            note: "Dedesi, herkesin kalbinden geçen dileklerin ışığını aradığını söyledi."
+        },
+        {
+            category: "Olaylar - Sorumluluk",
+            question: "Bir sabah adımları yavaşlayan dedesi, sulama kabını çocuğa uzatıp ne istedi?",
+            hint: "Artık bahçedeki canlılara onun bakmasını istedi.",
+            options: ["Bugün ağaçlara sen bakar mısın evlat?", "Evi temizler misin?", "Boya kutularını getirir misin?", "Okula erken gider misin?"],
+            answer: 0,
+            note: "Dedesi 'Bugün ağaçlara sen bakar mısın evlat?' diyerek sorumluluk verdi."
+        },
+        {
+            category: "Olaylar - Okul",
+            question: "Çocuk okulda grup çalışması yaparken gürültü çıkınca dedesinin hangi davranışını hatırladı?",
+            hint: "Dedesi bahçede hemen elini uzatmadan önce ne yapardı?",
+            options: ["Hemen bağırırdı", "Bir işe başlamadan önce durup bakmayı ve dinlemeyi", "İşleri tek başına yapmayı", "Sınıftan çıkmayı"],
+            answer: 1,
+            note: "Önce arkadaşlarını tek tek dinleyip birlikte görev paylaşımı yaptılar."
+        },
+        {
+            category: "Olaylar - Afiş",
+            question: "Arkadaşlarıyla birlikte hazırladıkları doğa ve bahçe afişinin köşesine ne yazdılar?",
+            hint: "Sevgiyle ilgilenmekle ilgili kitabın en meşhur cümlesi.",
+            options: ["Bahçemizi koruyalım", "Sevgiyle bakılan her şey büyür.", "Ağaçları sevelim", "Birlikte oyun oynayalım"],
+            answer: 1,
+            note: "Afişin köşesine 'Sevgiyle bakılan her şey büyür.' yazdılar."
+        },
+        {
+            category: "Olaylar - Fidan",
+            question: "Sınıfça okul bahçesine ne diktiler ve yanındaki tabelaya ne yazdılar?",
+            hint: "Kökleri ince bir toprağa sarılıydı; yıllar sonra büyüyüp gölge verecekti.",
+            options: ["Çiçek diktiler / 'Buraya basmayın'", "Fidan diktiler / 'Sevgiyle bakılan her şey büyür.'", "Ağaç kestiler / 'Yeni bahçe'", "Çalı diktiler / 'Oyun alanı'"],
+            answer: 1,
+            note: "Fidan dikip tabelaya yine aynı güzel cümleyi yazdılar."
+        },
+        {
+            category: "Olaylar - Taşlar",
+            question: "Fidan dikme gününün akşamüstünde çocuk, kutuya bıraktığı yeni taşa hangi kelimeyi yazdı?",
+            hint: "Arkadaşlarıyla el ele verip iş yaptıkları için 'beraber' anlamına gelen bir kelime.",
+            options: ["Birlikte", "Mutluluk", "Dilek", "Yıldız"],
+            answer: 0,
+            note: "Kutuya 'Birlikte' yazılı taşı bıraktı."
+        },
+        {
+            category: "Olaylar - Okul",
+            question: "Sınıfta masaları düzenlerken gürültü çıkınca çocuk ne önerdi?",
+            hint: "Sınıf düzeninin herkesin birbirini duyup görebilmesiyle ilgiliydi.",
+            options: ["Masaları dışarı çıkaralım", "Masaları herkesin birbirini görebileceği şekilde yerleştirelim", "Herkes tek başına otursun", "Öğretmen masaları taşısın"],
+            answer: 1,
+            note: "Herkesin birbirini görebileceği şekilde yerleştirmeyi önerdi."
+        },
+        {
+            category: "Olaylar - Taşlar",
+            question: "Çocuk büyüyüp yıllar sonra eve döndüğünde kutuya koyduğu küçük taşın üzerine ne yazmıştı?",
+            hint: "Bize güzel anılar bırakanlara söylediğimiz minnet dolu bir kelime.",
+            options: ["Sabır", "Birlikte", "Teşekkürler", "Emek"],
+            answer: 2,
+            note: "Yıllar sonra döndüğünde 'Teşekkürler' yazılı taşı bıraktı."
+        },
+        {
+            category: "Konu",
+            question: "Hikâyenin konusu aşağıdakilerden hangisidir?",
+            hint: "Ağacın kovuğundaki kutu ve dededen öğrenilen değerlerin okula taşınmasını düşün.",
+            options: [
+                "Bir çocuğun şehirden köye taşınması",
+                "Çocuğun dedesiyle bahçede gizli bir kutu keşfetmesi; emek, sabır ve sevgiyi öğrenip hayatına taşıması",
+                "Kaybolan bir kirpiyi arama macerası",
+                "İki arkadaşın okulda yaşadığı tartışma"
+            ],
+            answer: 1,
+            note: "Konu: Bahçedeki keşif ve dededen öğrenilen değerlerin hayata taşınması."
+        },
+        {
+            category: "Ana Fikir",
+            question: "Bu hikâyeden çıkaracağımız en önemli ders (Ana Fikir) nedir?",
+            hint: "Hem afişte hem tabelada yazan ve kitabın sonunda vurgulanan mesajı hatırla!",
+            options: [
+                "Sadece büyük şehirlerde güzel oyunlar oynanır",
+                "Sevgiyle, emekle ve sabırla bakılan her şey büyür; sevgiyle yapılan hiçbir şey kaybolmaz",
+                "Dileklerin gerçekleşmesi için mutlaka yıldızlara bakmak gerekir",
+                "Ağaçların kovuklarına dokunmak her zaman tehlikelidir"
+            ],
+            answer: 1,
+            note: "Ana fikir: 'Sevgiyle bakılan her şey büyür.'"
+        }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let selectedTimeLimit = 0;
+    let timerInterval = null;
+    let timeLeft = 0;
+    let currentCorrectIndex = 0;
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function prepareQuestions() {
+        const shuffledQs = shuffleArray(baseQuestions);
+        return shuffledQs.map(q => {
+            const optsWithFlag = q.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === q.answer
+            }));
+            const shuffledOpts = shuffleArray(optsWithFlag);
+            return {
+                category: q.category,
+                question: q.question,
+                hint: q.hint,
+                options: shuffledOpts.map(o => o.text),
+                answer: shuffledOpts.findIndex(o => o.isCorrect),
+                note: q.note
+            };
+        });
+    }
+
+    function selectTimer(seconds, btn) {
+        playSound('click');
+        selectedTimeLimit = seconds;
+        document.querySelectorAll(".timer-chip").forEach(chip => chip.classList.remove("active"));
+        btn.classList.add("active");
+    }
+
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', startDelay = 0, volume = 0.08) {
+        if (!soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + startDelay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + startDelay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startDelay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + startDelay);
+        osc.stop(ctx.currentTime + startDelay + duration);
+    }
+
+    function playSound(kind) {
+        if (!soundEnabled) return;
+        if (kind === 'correct') {
+            playTone(523.25, 0.14, 'sine', 0, 0.09);
+            playTone(659.25, 0.14, 'sine', 0.1, 0.09);
+            playTone(783.99, 0.28, 'sine', 0.2, 0.09);
+        } else if (kind === 'wrong' || kind === 'timeout') {
+            playTone(300, 0.18, 'triangle', 0, 0.08);
+            playTone(220, 0.28, 'triangle', 0.15, 0.08);
+        } else if (kind === 'hint') {
+            playTone(880, 0.12, 'sine', 0, 0.05);
+        } else if (kind === 'click') {
+            playTone(440, 0.07, 'sine', 0, 0.05);
+        } else if (kind === 'finish') {
+            playTone(523.25, 0.15, 'sine', 0, 0.09);
+            playTone(659.25, 0.15, 'sine', 0.12, 0.09);
+            playTone(783.99, 0.15, 'sine', 0.24, 0.09);
+            playTone(1046.50, 0.4, 'sine', 0.36, 0.1);
+        }
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.getElementById("sound-toggle").textContent = soundEnabled ? "🔊" : "🔇";
+        if (soundEnabled) playSound('click');
+    }
+
+    function stopTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+    }
+
+    function startQuestionTimer() {
+        stopTimer();
+        const timerBox = document.getElementById("timer-box");
+        const timeLeftEl = document.getElementById("time-left");
+        if (selectedTimeLimit === 0) {
+            timerBox.classList.add("hidden");
+            return;
+        }
+        timeLeft = selectedTimeLimit;
+        timeLeftEl.textContent = timeLeft;
+        timerBox.classList.remove("hidden", "urgent");
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timeLeftEl.textContent = timeLeft;
+            if (timeLeft <= 5 && timeLeft > 0) timerBox.classList.add("urgent");
+            if (timeLeft <= 0) {
+                stopTimer();
+                handleTimeout();
+            }
+        }, 1000);
+    }
+
+    function handleTimeout() {
+        const q = questions[currentIndex];
+        const buttons = document.querySelectorAll(".option-btn");
+        buttons.forEach(b => b.disabled = true);
+        buttons[currentCorrectIndex].classList.add("correct");
+        document.getElementById("hint-btn").style.display = "none";
+
+        const feedback = document.getElementById("feedback");
+        feedback.className = "feedback show-wrong";
+        feedback.innerHTML = `⏰ Süre doldu! Doğru cevap <strong>${letters[currentCorrectIndex]}</strong> şıkkı. ${q.note}`;
+        playSound('timeout');
+
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.style.display = "block";
+        nextBtn.textContent = (currentIndex === questions.length - 1) ? "Rozetimi Gör 🏆" : "Sonraki Soru ➡️";
+    }
+
+    function startQuiz() {
+        playSound('click');
+        questions = prepareQuestions();
+        currentIndex = 0;
+        score = 0;
+        document.getElementById("score").textContent = score;
+        document.getElementById("start-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("quiz-screen").classList.remove("hidden");
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentIndex];
+        currentCorrectIndex = q.answer;
+        document.getElementById("question-counter").textContent = `Soru ${currentIndex + 1} / ${questions.length}`;
+        document.getElementById("category-tag").textContent = q.category;
+        document.getElementById("question-text").textContent = q.question;
+        document.getElementById("progress-bar").style.width = `${(currentIndex / questions.length) * 100}%`;
+
+        const hintBtn = document.getElementById("hint-btn");
+        const hintBox = document.getElementById("hint-box");
+        hintBtn.style.display = "inline-block";
+        hintBox.style.display = "none";
+        hintBox.textContent = "💡 İpucu: " + q.hint;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        const feedback = document.getElementById("feedback");
+        feedback.style.display = "none";
+        feedback.className = "feedback";
+        document.getElementById("next-btn").style.display = "none";
+
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="letter">${letters[idx]}</span> <span>${opt}</span>`;
+            btn.onclick = () => selectAnswer(idx, btn);
+            optionsContainer.appendChild(btn);
+        });
+
+        startQuestionTimer();
+    }
+
+    function showHint() {
+        playSound('hint');
+        document.getElementById("hint-box").style.display = "block";
+        document.getElementById("hint-btn").style.display = "none";
+    }
+
+    function selectAnswer(selectedIdx, selectedBtn) {
+        stopTimer();
+        const q = questions[currentIndex];
+        const buttons = document.querySelectorAll(".option-btn");
+        buttons.forEach(b => b.disabled = true);
+        document.getElementById("hint-btn").style.display = "none";
+
+        const feedback = document.getElementById("feedback");
+        if (selectedIdx === currentCorrectIndex) {
+            score += 10;
+            document.getElementById("score").textContent = score;
+            selectedBtn.classList.add("correct");
+            feedback.className = "feedback show-correct";
+            feedback.innerHTML = `✅ Harikasın Ömer! Doğru cevap. ${q.note}`;
+            playSound('correct');
+        } else {
+            selectedBtn.classList.add("wrong");
+            buttons[currentCorrectIndex].classList.add("correct");
+            feedback.className = "feedback show-wrong";
+            feedback.innerHTML = `❌ Üzülme! Doğru cevap <strong>${letters[currentCorrectIndex]}</strong> şıkkı. ${q.note}`;
+            playSound('wrong');
+        }
+
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.style.display = "block";
+        nextBtn.textContent = (currentIndex === questions.length - 1) ? "Rozetimi Gör 🏆" : "Sonraki Soru ➡️";
+    }
+
+    function nextQuestion() {
+        playSound('click');
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        stopTimer();
+        playSound('finish');
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("result-screen").classList.remove("hidden");
+        document.getElementById("final-score").textContent = score;
+
+        const today = new Date();
+        document.getElementById("award-date").textContent =
+            today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        const awardCard = document.getElementById("award-card");
+        const medal = document.getElementById("award-medal");
+        const awardTitle = document.getElementById("award-title");
+        const title = document.getElementById("result-title");
+        const msg = document.getElementById("result-message");
+
+        awardCard.className = "award-card";
+
+        if (score >= 210) {
+            medal.textContent = "🥇";
+            awardTitle.textContent = "Altın Kitap Kurdu Rozeti";
+            title.textContent = "🏆 Süpersin Ömer!";
+            msg.textContent = "Hikâyenin bütün ayrıntılarını harika hatırlamışsın, altın rozeti sonuna kadar hak ettin!";
+        } else if (score >= 150) {
+            awardCard.classList.add("silver");
+            medal.textContent = "🥈";
+            awardTitle.textContent = "Gümüş Okur Rozeti";
+            title.textContent = "👏 Çok Güzel Ömer!";
+            msg.textContent = "Harika bir sonuç! Bir kez daha oynayarak altın rozeti kazanabilirsin.";
+        } else {
+            awardCard.classList.add("bronze");
+            medal.textContent = "🥉";
+            awardTitle.textContent = "Bronz Gayret Rozeti";
+            title.textContent = "🌟 İyi Çaba Ömer!";
+            msg.textContent = "Hikâyeyi biraz daha gözden geçirip tekrar deneyerek puanını yükseltebilirsin.";
+        }
+    }
+
+    function restartQuiz() { startQuiz(); }
+
+    function backToMenu() {
+        stopTimer();
+        playSound('click');
+        document.getElementById("result-screen").classList.add("hidden");
+        document.getElementById("start-screen").classList.remove("hidden");
+    }
+</script>
+
+</body>
+</html>
